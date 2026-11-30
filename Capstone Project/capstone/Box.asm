@@ -1,6 +1,9 @@
-// Roll number: 2501730015; K=15
-// Box: starts at row 15, height 20 rows, width 64 pixels (4 words).
-// While any key is pressed, paint black; otherwise clear the same area.
+
+ // Name: Rishabh Bhardwaj
+ // Roll number: 2501730355; K=55
+ // K mod 3 = 1; K mod 4 = 3
+ // Box: starts at row 15, height 20 rows, width 64 pixels (4 words).
+ // While any key is pressed, paint black; otherwise clear the same area.
 
 (LOOP)
     @KBD
@@ -19,11 +22,13 @@
     D=A
     @ROWS
     M=D
+
 (CLEAR_ROW)
     @4
     D=A
     @COLS
     M=D
+
 (CLEAR_COL)
     @PTR
     A=M
@@ -34,6 +39,7 @@
     MD=M-1
     @CLEAR_COL
     D;JGT
+
     @32
     D=A
     @PTR
@@ -46,6 +52,7 @@
     MD=M-1
     @CLEAR_ROW
     D;JGT
+
     @LOOP
     0;JMP
 
@@ -61,11 +68,13 @@
     D=A
     @ROWS
     M=D
+
 (DRAW_ROW)
     @4
     D=A
     @COLS
     M=D
+
 (DRAW_COL)
     @PTR
     A=M
@@ -76,6 +85,7 @@
     MD=M-1
     @DRAW_COL
     D;JGT
+
     @32
     D=A
     @PTR
@@ -88,5 +98,6 @@
     MD=M-1
     @DRAW_ROW
     D;JGT
+
     @LOOP
     0;JMP
